@@ -374,3 +374,14 @@
   (ok (signals (acp:parse-acp-object 'acp:cancel-notification (js)) 'acp:acp-invalid-params))
   (let ((h (js "sessionId" "s")))
     (ok (eq h (acp:acp-object-table h)))))
+
+;;; #2: a required boolean keeps its NIL and goes out as false.
+(deftest make-acp-required-boolean-false
+  (let ((r (acp:make-acp 'acp:terminal-output-response :output "x" :truncated nil)))
+    (ok (slot-boundp r 'acp::truncated))
+    (ok (object-json-p r "{\"output\":\"x\",\"truncated\":false}")))
+  (ok (object-json-p (acp:make-acp 'acp:terminal-output-response :output "x" :truncated t)
+                     "{\"output\":\"x\",\"truncated\":true}"))
+  ;; An optional boolean NIL is still omitted.
+  (ok (object-json-p (acp:make-acp 'acp:file-system-capabilities :read-text-file nil)
+                     "{}")))

@@ -1,5 +1,5 @@
 (defsystem "acp-protocol"
-  :version "0.1.0"
+  :version "0.1.1"
   :description "CLOS Agent Client Protocol (ACP v1): message model, agent/client GFs, conditions"
   :author "egao1980"
   :license "MIT"
@@ -7,7 +7,7 @@
                (:version "rpc-protocol-json" "0.1.1")
                "json-protocol" "json-backend-jzon"
                (:version "schema-protocol" "0.2.2")
-               "bordeaux-threads")
+               "bordeaux-threads" "closer-mop")
   :properties (:cl-repo (:ci (:with ("dissect"))))
   :serial t
   :pathname "src"

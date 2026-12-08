@@ -706,10 +706,22 @@ or a request (REQUEST-ID)."
 
 ;;; --- constructor ------------------------------------------------------------
 
+(defun %required-boolean-initarg-p (class initarg)
+  "INITARG fills a required BOOLEAN slot of CLASS: its NIL is a JSON false."
+  (let ((slot (find-if (lambda (sd)
+                         (member initarg (closer-mop:slot-definition-initargs sd)))
+                       (stack-schema:schema-slots class))))
+    (and slot
+         (eq 'boolean (closer-mop:slot-definition-type slot))
+         (stack-schema:slot-is-required-p slot))))
+
 (defun make-acp (class &rest initargs)
   "MAKE-INSTANCE of an ACP model CLASS, dropping NIL initargs so the field is
-omitted on the wire (unbound). Pass :NULL for an explicit JSON null and a
-boolean field's NIL through the slot (SETF) when false must be sent."
+omitted on the wire (unbound). A required boolean keeps its NIL and is sent
+as false (terminal/output `truncated`). Pass :NULL for an explicit JSON null,
+and set an optional boolean's NIL through the slot (SETF) when false must be
+sent."
   (apply #'make-instance class
          (loop for (k v) on initargs by #'cddr
-               when v append (list k v))))
+               when (or v (%required-boolean-initarg-p class k))
+                 append (list k v))))
