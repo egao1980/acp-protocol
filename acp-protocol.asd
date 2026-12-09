@@ -1,7 +1,7 @@
 (defsystem "acp-protocol"
   :version "0.1.1"
   :description "CLOS Agent Client Protocol (ACP v1): message model, agent/client GFs, conditions"
-  :author "egao1980"
+  :author "Nikolai Matiushev"
   :license "MIT"
   :depends-on ((:version "rpc-protocol" "0.2.0")
                (:version "rpc-protocol-json" "0.1.1")
