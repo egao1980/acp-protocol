@@ -22,7 +22,7 @@
   :in-order-to ((test-op (test-op "acp-protocol/tests"))))
 
 (defsystem "acp-protocol/tests"
-  :depends-on ("acp-protocol" "rove")
+  :depends-on ("acp-protocol" (:version "rove" "0.15.1") (:version "rove-fixtures" "0.1.2"))
   :pathname "tests"
   :serial t
   :components ((:file "package")
