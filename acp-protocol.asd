@@ -1,12 +1,11 @@
 (defsystem "acp-protocol"
-  :version "0.1.1"
+  :version "0.1.2"
   :description "CLOS Agent Client Protocol (ACP v1): message model, agent/client GFs, conditions"
   :author "Nikolai Matiushev"
   :license "MIT"
   :depends-on ((:version "rpc-protocol" "0.2.0")
-               (:version "rpc-protocol-json" "0.1.1")
-               "json-protocol" "json-backend-jzon"
-               (:version "schema-protocol" "0.2.2")
+               (:version "rpc-protocol-json" "0.2.1")
+               (:version "json-protocol" "0.22.0") (:version "schema-protocol" "0.2.2")
                "bordeaux-threads" "closer-mop")
   :properties (:cl-repo (:ci (:with ("dissect"))))
   :serial t
